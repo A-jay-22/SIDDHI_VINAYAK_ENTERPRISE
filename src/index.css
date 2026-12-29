@@ -34,7 +34,7 @@ svg {
 }
 
 img {
-  height: auto;
+  display: block;
 }
 
 [data-reveal] {

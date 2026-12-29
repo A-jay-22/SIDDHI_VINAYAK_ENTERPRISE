@@ -120,8 +120,13 @@ const HomePage = () => {
       </header>
 
       <main>
-        <section className="relative h-[260px] overflow-hidden bg-[#17202d] sm:h-[330px] lg:h-[374px]" id="home">
-          <img className="absolute inset-0 h-full w-full object-cover object-center" src={heroBeads} alt="Colorful industrial beads" />
+        <section className="relative h-[220px] overflow-hidden bg-[#17202d] sm:h-[330px] lg:h-[374px]" id="home">
+          <img
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            src={heroBeads}
+            alt="Colorful industrial beads"
+            fetchPriority="high"
+          />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,18,24,.12),transparent_16%,transparent_84%,rgba(5,18,24,.16))]" />
         </section>
 
