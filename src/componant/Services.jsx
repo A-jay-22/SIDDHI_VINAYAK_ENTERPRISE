@@ -82,7 +82,7 @@ const Services = () => {
       </section>
 
       <section
-        className=" mt-10 grid grid-cols-2 items-center gap-8 lg:grid-cols-[360px_1fr] lg:gap-12 bg-white"
+        className="mt-10 grid grid-cols-1 items-center gap-8 bg-white px-0 sm:px-2 lg:grid-cols-[360px_1fr] lg:gap-12"
         aria-label="Industrial adhesive applications"
       >
         <img

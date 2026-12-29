@@ -16,10 +16,25 @@ body,
   margin: 0;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   color: #24252a;
   font-family: 'Poppins', Arial, sans-serif;
   overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 [data-reveal] {

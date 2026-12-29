@@ -42,7 +42,7 @@ const ChemicalStructure = () => {
       <g fill="#202020" fontFamily="Arial, sans-serif" fontWeight="700">
         <text x="112" y="25" fontSize="23">NH₂</text>
         <text x="202" y="55" fontSize="23">OCH₃</text>
-        <text x="192" y="151" fontSize="20">SO₂ CH₂ CH₂ OSO₃H</text>
+        <text x="185" y="151" fontSize="16">SO₂ CH₂ CH₂ OSO₃H</text>
         <text x="25" y="151" fontSize="23">H₃C</text>
       </g>
     </svg>
