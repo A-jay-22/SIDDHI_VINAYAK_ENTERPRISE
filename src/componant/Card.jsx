@@ -1,4 +1,5 @@
 import { FaFlask, FaFileAlt, FaTint, FaIndustry, FaCubes } from 'react-icons/fa'
+import InteractiveCard from './InteractiveCard'
 
 const divisions = [
   {
@@ -16,7 +17,6 @@ const divisions = [
     image: 'https://storage.googleapis.com/nanoschool-in-website-wp-media-to-gcp-offload/2026/07/ebc4440f-biopolymer-768x768.jpg',
     icon: 'water',
   },
-
   {
     title: 'CHLOR ALKALI DIVISION',
     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgjqnA_gV5MeZ5PIcpKKvFbDA50sTW1Pe3fDcolrYwfg&s=10',
@@ -66,32 +66,51 @@ const DivisionIcon = ({ type }) => {
 
 const Card = () => {
   return (
-    <main id="divisions" className="min-h-screen scroll-mt-[132px]  bg-[#f7f8f8] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <section className="mx-auto max-w-[1200px] " aria-label="Business divisions">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-9 lg:gap-y-12 ">
+    <main id="divisions" className="min-h-screen scroll-mt-[132px] bg-[#f7f8f8] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="mx-auto max-w-[1200px]" aria-label="Business divisions">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-9 lg:gap-y-12">
           {divisions.map((division, index) => (
-            <article
+            <div
               key={`${division.title}-${index}`}
-              className="group flex min-w-0 flex-col items-center "
+              data-reveal="zoom"
+              style={{ transitionDelay: `${(index % 4) * 85}ms` }}
             >
-              <div className="relative w-full overflow-visible">
-                <img
-                  src={division.image}
-                  alt={division.title}
-                  className="aspect-[1/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] rounded-lg"
-                  loading="lazy"
-                />
-                <div className="absolute left-1/2 top-full z-10 grid h-[58px] w-[58px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[5px] border-[#f7f8f8] bg-[#14717a] text-white shadow-[0_4px_10px_rgba(0,0,0,.16)]">
-                  <div className="h-6 w-6 text-[22px]">
-                    <DivisionIcon type={division.icon} />
+              <InteractiveCard
+                maxTilt={2.6}
+                spotlightColor="rgba(20, 113, 122, 0.08)"
+                className="group flex min-w-0 flex-col items-center rounded-xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              >
+                <div className="relative w-full overflow-visible">
+                  <div className="card-shine relative overflow-hidden rounded-lg shadow-[0_8px_20px_rgba(16,23,34,0.08)] transition-shadow duration-500 group-hover:shadow-[0_18px_36px_rgba(20,113,122,0.2)]">
+                    <img
+                      src={division.image}
+                      alt={division.title}
+                      className="aspect-[1/1] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+                      loading="lazy"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b4b52]/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
+                  </div>
+                  <div className="absolute left-1/2 top-full z-20 -translate-x-1/2 -translate-y-1/2">
+                    <div className="grid h-[58px] w-[58px] place-items-center rounded-full border-[5px] border-[#f7f8f8] bg-[#14717a] text-white shadow-[0_4px_12px_rgba(0,0,0,.16)] ring-0 ring-[#14717a]/25 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-[#0d5860] group-hover:ring-4">
+                      <div className="grid h-6 w-6 place-items-center text-[22px]">
+                        <DivisionIcon type={division.icon} />
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <h2 className="mt-10 max-w-full px-2 text-center font-[Montserrat,Arial,sans-serif] text-[14px] font-extrabold leading-[1.25] text-[#171717] sm:text-[15px]">
-                {division.title}
-              </h2>
-            </article>
+                <h2 className="mt-10 max-w-full px-2 text-center font-[Montserrat,Arial,sans-serif] text-[14px] font-extrabold leading-[1.25] text-[#171717] transition-colors duration-300 group-hover:text-[#14717a] sm:text-[15px]">
+                  {division.title}
+                </h2>
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-[2px] w-10 origin-center scale-x-0 rounded-full bg-[#14717a] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                />
+              </InteractiveCard>
+            </div>
           ))}
         </div>
       </section>

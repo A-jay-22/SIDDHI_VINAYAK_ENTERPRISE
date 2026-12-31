@@ -8,6 +8,13 @@ import Partners from './componant/Partners'
 import Form from './componant/Form'
 import Contanct from './componant/Contanct'
 import Footer from './componant/Footer'
+import PageLoader from './componant/PageLoader'
+import {
+  PageNavigationSweep,
+  ScrollProgressBar,
+  ScrollToTopButton,
+  SectionIndicator,
+} from './componant/ScrollEffects'
 
 const App = () => {
   useEffect(() => {
@@ -27,7 +34,7 @@ const App = () => {
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px' },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' },
     )
 
     elements.forEach((element) => observer.observe(element))
@@ -36,16 +43,21 @@ const App = () => {
   }, [])
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
+      <PageLoader />
+      <ScrollProgressBar />
+      <PageNavigationSweep />
+      <SectionIndicator />
       <HomePage />
-      <div data-reveal><Card /></div>
-      <div data-reveal><About /></div>
-      <div data-reveal><Services /></div>
-      <div data-reveal><Contanct /></div>
-      <div data-reveal><Specifications /></div>
-      <div data-reveal><Partners /></div>
-      <div data-reveal><Form /></div>
-      <div data-reveal><Footer /></div>
+      <Card />
+      <About />
+      <Services />
+      <Contanct />
+      <Specifications />
+      <Partners />
+      <Form />
+      <Footer />
+      <ScrollToTopButton />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { FaMapMarkerAlt, FaPhoneAlt, FaFax, FaEnvelope, FaFacebookF, FaLinkedinIn, FaGlobe } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
+import { navigateToSection } from '../utils/navigation'
 
 const usefulLinks = [
   ['Home', '#home'],
@@ -38,16 +39,20 @@ const serviceLinks = [
   ['Adhesive Competence Center', '#services'],
 ]
 
-const FooterColumn = ({ title, links }) => {
+const FooterColumn = ({ title, links, delay = 0 }) => {
   return (
-    <div>
+    <div data-reveal="up" style={{ transitionDelay: `${delay}ms` }}>
       <h2 className="text-[13px] font-black uppercase text-white sm:text-[14px]">{title}</h2>
       <nav className="mt-5 space-y-[10px]" aria-label={title}>
         {links.map(([label, to]) => (
           <a
             key={label}
             href={to}
-            className="block text-[12px] font-medium leading-tight text-white/85 transition hover:text-[#73c2c3]"
+            onClick={(event) => {
+              event.preventDefault()
+              navigateToSection(to)
+            }}
+            className="block text-[12px] font-medium leading-tight text-white/85 transition-all duration-300 hover:translate-x-1.5 hover:text-[#73c2c3]"
           >
             {label}
           </a>
@@ -59,8 +64,8 @@ const FooterColumn = ({ title, links }) => {
 
 const ContactItem = ({ icon: Icon, title, children }) => {
   return (
-    <div className="flex items-start gap-3">
-      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-[#111827]">
+    <div className="group flex items-start gap-3">
+      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-[#111827] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#16847d] group-hover:text-white">
         <Icon className="text-[14px]" aria-hidden="true" />
       </div>
       <div className="pt-1">
@@ -76,12 +81,12 @@ const Footer = () => {
     <footer className="bg-[#1a1e2b] text-white">
       <div className="mx-auto max-w-[1120px] px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-7">
-          <FooterColumn title="Useful Links" links={usefulLinks} />
-          <FooterColumn title="Industry" links={industryLinks} />
-          <FooterColumn title="Our Solutions" links={solutionLinks} />
-          <FooterColumn title="Our Services" links={serviceLinks} />
+          <FooterColumn title="Useful Links" links={usefulLinks} delay={0} />
+          <FooterColumn title="Industry" links={industryLinks} delay={80} />
+          <FooterColumn title="Our Solutions" links={solutionLinks} delay={160} />
+          <FooterColumn title="Our Services" links={serviceLinks} delay={240} />
 
-          <div>
+          <div data-reveal="up" style={{ transitionDelay: '320ms' }}>
             <h2 className="text-[13px] font-black uppercase text-white sm:text-[14px]">Contact Us</h2>
             <div className="mt-5 space-y-5">
               <ContactItem icon={FaMapMarkerAlt} title="Head Office">
@@ -108,10 +113,10 @@ const Footer = () => {
             2025©Shiddhivinayak Enterprise. | Imprint | Privacy Policy | Disclaimer | Terms and Conditions | Sitemap
           </p>
           <div className="flex items-center gap-5 text-[14px]">
-            <a href="#" aria-label="Facebook" className="hover:text-[#73c2c3]"><FaFacebookF /></a>
-            <a href="#" aria-label="LinkedIn" className="hover:text-[#73c2c3]"><FaLinkedinIn /></a>
-            <a href="#" aria-label="X" className="hover:text-[#73c2c3]"><FaXTwitter /></a>
-            <a href="#" aria-label="Social network" className="hover:text-[#73c2c3]"><FaGlobe /></a>
+            <a href="#" aria-label="Facebook" className="transition-all duration-300 hover:-translate-y-1 hover:text-[#73c2c3]"><FaFacebookF /></a>
+            <a href="#" aria-label="LinkedIn" className="transition-all duration-300 hover:-translate-y-1 hover:text-[#73c2c3]"><FaLinkedinIn /></a>
+            <a href="#" aria-label="X" className="transition-all duration-300 hover:-translate-y-1 hover:text-[#73c2c3]"><FaXTwitter /></a>
+            <a href="#" aria-label="Social network" className="transition-all duration-300 hover:-translate-y-1 hover:text-[#73c2c3]"><FaGlobe /></a>
           </div>
         </div>
       </div>
