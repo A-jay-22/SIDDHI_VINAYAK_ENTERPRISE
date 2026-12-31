@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Card from './componant/Card'
 import HomePage from './componant/HomePage'
 import About from './componant/About'
@@ -17,7 +17,19 @@ import {
 } from './componant/ScrollEffects'
 
 const App = () => {
+  const [homeReady, setHomeReady] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  const handleFadeStart = useCallback(() => {
+    setHomeReady(true)
+  }, [])
+
   useEffect(() => {
+    if (!homeReady) return undefined
+
     const elements = document.querySelectorAll('[data-reveal]')
 
     if (!('IntersectionObserver' in window)) {
@@ -40,15 +52,15 @@ const App = () => {
     elements.forEach((element) => observer.observe(element))
 
     return () => observer.disconnect()
-  }, [])
+  }, [homeReady])
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <PageLoader />
+      <PageLoader onFadeStart={handleFadeStart} />
       <ScrollProgressBar />
       <PageNavigationSweep />
       <SectionIndicator />
-      <HomePage />
+      <HomePage isPageReady={homeReady} />
       <Card />
       <About />
       <Services />

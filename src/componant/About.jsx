@@ -3,6 +3,7 @@ import { HiArrowRight } from 'react-icons/hi'
 import { AnimatedEyebrow, AnimatedWords, CountUp } from './AnimatedText'
 import InteractiveCard from './InteractiveCard'
 import { navigateToSection } from '../utils/navigation'
+import aboutTeamImage from '../assets/about-team.jpg'
 
 const stats = [
   {
@@ -35,18 +36,12 @@ const About = () => {
         <div className="grid items-center gap-10 lg:grid-cols-[350px_minmax(0,1fr)] lg:gap-12">
           <div className="relative">
             <div
-              data-reveal="left"
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 -right-3 hidden h-full w-full rounded-lg border-2 border-[#16847d]/25 sm:block"
-            />
-            <div
-              data-reveal="clip"
               className="group card-shine relative overflow-hidden rounded-lg shadow-[0_14px_34px_rgba(16,23,34,0.1)]"
             >
               <img
-                src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85"
+                src={aboutTeamImage}
                 alt="Business professionals discussing solutions"
-                className="aspect-[4/4.1] w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                className="aspect-[4/4.1] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               />
             </div>
           </div>

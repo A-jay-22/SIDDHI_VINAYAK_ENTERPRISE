@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const PageLoader = () => {
+const PageLoader = ({ onFadeStart }) => {
   const [fadingOut, setFadingOut] = useState(false)
   const [visible, setVisible] = useState(
     () =>
@@ -18,6 +18,7 @@ const PageLoader = () => {
 
     const fadeTimer = window.setTimeout(() => {
       setFadingOut(true)
+      onFadeStart?.()
       document.body.style.overflow = previousOverflow
     }, 850)
 
@@ -30,7 +31,7 @@ const PageLoader = () => {
       window.clearTimeout(hideTimer)
       document.body.style.overflow = previousOverflow
     }
-  }, [visible])
+  }, [visible, onFadeStart])
 
   if (!visible) return null
 

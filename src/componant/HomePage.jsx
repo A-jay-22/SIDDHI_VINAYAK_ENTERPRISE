@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaPhoneAlt, FaEnvelope, FaFacebookF, FaLinkedinIn, FaChevronDown, FaIndustry, FaListUl, FaCogs } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
+import { HiArrowRight } from 'react-icons/hi'
 import heroBeads from '../assets/hero-beads.png'
 import { AnimatedWords } from './AnimatedText'
 import InteractiveCard from './InteractiveCard'
@@ -24,6 +25,13 @@ const LogoMark = () => (
     </g>
   </svg>
 )
+
+const heroHighlights = [
+  'Dyestuffs, Intermediates & Reactive Chemicals',
+  'Industrial Adhesives, Sealants & Tooling Systems',
+  'Water Purification & Chlor-Alkali Solutions',
+  'Pharma & Bulk Specialty Formulations',
+]
 
 const featureCards = [
   {
@@ -64,23 +72,19 @@ const FeatureIcon = ({ type }) => {
   return <FaCogs aria-hidden="true" />
 }
 
-const HomePage = () => {
+const HomePage = ({ isPageReady = true }) => {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeNav, setActiveNav] = useState('HOME')
-  const [isPageReady, setIsPageReady] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  const [highlightIndex, setHighlightIndex] = useState(0)
   const heroParallaxRef = useRef(null)
 
   useEffect(() => {
-    if (isPageReady) return undefined
-    const rafId = window.requestAnimationFrame(() => {
-      setIsPageReady(true)
-    })
-    return () => window.cancelAnimationFrame(rafId)
+    if (!isPageReady) return undefined
+    const interval = window.setInterval(() => {
+      setHighlightIndex((prev) => (prev + 1) % heroHighlights.length)
+    }, 2800)
+    return () => window.clearInterval(interval)
   }, [isPageReady])
 
   useEffect(() => {
@@ -140,7 +144,7 @@ const HomePage = () => {
     <div className="pt-[104px] sm:pt-[114px] lg:pt-[132px]">
       <header
         className={`fixed left-0 top-0 z-50 w-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isPageReady ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'
+          isPageReady ? 'translate-y-0 opacity-100' : '-translate-y-5 opacity-0'
         }`}
       >
         <div className="h-[34px] bg-[#1b6874] text-white sm:h-[36px] lg:h-[38px]">
@@ -180,7 +184,9 @@ const HomePage = () => {
         >
           <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between px-4 sm:px-[18px] lg:px-6">
             <a
-              className="group flex min-w-0 items-center text-inherit no-underline lg:min-w-[245px]"
+              className={`group flex min-w-0 items-center text-inherit no-underline transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:min-w-[245px] ${
+                isPageReady ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0'
+              }`}
               href="#home"
               onClick={(event) => handleNavClick(event, 'HOME', '#home')}
               aria-label="Siddhi Vinayak Enterprise"
@@ -208,11 +214,17 @@ const HomePage = () => {
                 return (
                   <a
                     key={label}
-                    className={`group relative flex h-[48px] items-center justify-between border-t border-[#edf0f0] px-5 font-[Montserrat] text-[11px] font-extrabold no-underline transition-colors duration-300 md:h-auto md:border-0 md:px-0 md:py-1.5 md:text-[9.5px] md:font-extrabold lg:text-[11px] ${
+                    className={`group relative flex h-[48px] items-center justify-between border-t border-[#edf0f0] px-5 font-[Montserrat] text-[11px] font-extrabold no-underline transition-all duration-500 md:h-auto md:border-0 md:px-0 md:py-1.5 md:text-[9.5px] md:font-extrabold lg:text-[11px] ${
                       isActive ? 'text-[#087c83]' : 'text-[#17181b] hover:text-[#087c83]'
+                    } ${
+                      isPageReady ? 'md:translate-y-0 md:opacity-100' : 'md:-translate-y-2 md:opacity-0'
                     }`}
                     style={{
-                      transitionDelay: menuOpen ? `${index * 28}ms` : '0ms',
+                      transitionDelay: menuOpen
+                        ? `${index * 28}ms`
+                        : isPageReady
+                          ? `${80 + index * 40}ms`
+                          : '0ms',
                     }}
                     href={href}
                     onClick={(event) => handleNavClick(event, label, href)}
@@ -238,27 +250,114 @@ const HomePage = () => {
       </header>
 
       <main>
-        <section className="relative h-[220px] scroll-mt-[132px] overflow-hidden bg-[#17202d] sm:h-[330px] lg:h-[374px]" id="home">
+        <section className="relative min-h-[250px] scroll-mt-[132px] overflow-hidden bg-[#17202d] sm:h-[330px] lg:h-[374px]" id="home">
           <div
             ref={heroParallaxRef}
             className="absolute inset-x-0 -bottom-10 -top-10 will-change-transform"
           >
             <img
-              className={`h-full w-full object-cover object-center transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isPageReady ? 'animate-hero-ken-burns scale-100 opacity-100' : 'scale-105 opacity-0'
+              className={`h-full w-full object-cover object-center transition-all duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isPageReady ? 'animate-hero-ken-burns scale-100 opacity-100' : 'scale-108 opacity-0'
               }`}
               src={heroBeads}
               alt="Colorful industrial beads"
               fetchPriority="high"
             />
           </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(6,24,31,0.84)_0%,rgba(6,24,31,0.58)_46%,rgba(6,24,31,0.16)_100%)]"
+          />
+
           {isPageReady && (
             <div
               aria-hidden="true"
               className="animate-hero-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent"
             />
           )}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,18,24,.12),transparent_16%,transparent_84%,rgba(5,18,24,.16))]" />
+
+          {/* Animated Hero Foreground Content */}
+          <div className="relative z-10 mx-auto flex h-full min-h-[250px] max-w-[1160px] flex-col justify-center px-11 pb-8 pt-6 sm:min-h-0 sm:px-14 sm:pb-10 lg:px-16">
+            <div
+              className={`inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isPageReady ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+              style={{ transitionDelay: isPageReady ? '90ms' : '0ms' }}
+            >
+              <span className="animate-hero-badge-dot h-2 w-2 rounded-full bg-[#48e0d6]" aria-hidden="true" />
+              <span className="font-[Montserrat] text-[8.5px] font-bold tracking-[0.18em] text-white uppercase sm:text-[10px]">
+                Quality Beyond Expectation
+              </span>
+            </div>
+
+            <AnimatedWords
+              as="h1"
+              lines={['INDUSTRIAL SOLUTIONS', '& CHEMICAL EXCELLENCE']}
+              immediate={isPageReady}
+              delayMs={170}
+              staggerMs={65}
+              lineBreakClass="block"
+              className="mt-2.5 font-[Montserrat] text-[19px] font-black leading-[1.12] tracking-[0.01em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:mt-3.5 sm:text-[30px] lg:text-[38px]"
+            />
+
+            <div
+              className={`mt-2.5 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:mt-3.5 ${
+                isPageReady ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+              style={{ transitionDelay: isPageReady ? '290ms' : '0ms' }}
+            >
+              <p
+                key={heroHighlights[highlightIndex]}
+                className="animate-hero-word-swap border-l-2 border-[#48e0d6] pl-2.5 text-[10.5px] font-semibold text-[#d3f2f0] sm:text-[13px] lg:text-[14px]"
+              >
+                {heroHighlights[highlightIndex]}
+              </p>
+            </div>
+
+            <div
+              className={`mt-4 flex flex-wrap items-center gap-3 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:mt-5 ${
+                isPageReady ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+              style={{ transitionDelay: isPageReady ? '370ms' : '0ms' }}
+            >
+              <a
+                href="#divisions"
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigateToSection('#divisions')
+                }}
+                className="group card-shine inline-flex h-9 items-center gap-2 rounded-full bg-[#16847d] px-5 text-[10.5px] font-bold text-white shadow-[0_8px_20px_rgba(22,132,125,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1fa39a] sm:h-10 sm:px-6 sm:text-[11.5px]"
+              >
+                <span>Explore Divisions</span>
+                <HiArrowRight className="text-[14px] transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigateToSection('#contact')
+                }}
+                className="hidden h-10 items-center rounded-full border border-white/45 bg-white/10 px-6 text-[11.5px] font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#111827] sm:inline-flex"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigateToSection('#divisions')}
+            aria-label="Scroll to divisions"
+            className={`group absolute bottom-4 right-14 z-10 hidden items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 text-[9.5px] font-bold tracking-[0.16em] text-white/85 uppercase backdrop-blur-md transition-all duration-700 hover:border-white/60 hover:text-white lg:inline-flex ${
+              isPageReady ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+            }`}
+            style={{ transitionDelay: isPageReady ? '480ms' : '0ms' }}
+          >
+            <span>Scroll</span>
+            <FaChevronDown className="h-2.5 w-2.5 animate-bounce" aria-hidden="true" />
+          </button>
         </section>
 
         <section className="grid min-h-[300px] scroll-mt-[132px] grid-cols-1 md:grid-cols-3" id="company">
@@ -269,7 +368,7 @@ const HomePage = () => {
                 isPageReady ? 'translate-y-0 opacity-100' : 'translate-y-7 opacity-0'
               }`}
               style={{
-                transitionDelay: isPageReady ? `${index * 110}ms` : '0ms',
+                transitionDelay: isPageReady ? `${340 + index * 120}ms` : '0ms',
               }}
             >
               <InteractiveCard
@@ -295,7 +394,7 @@ const HomePage = () => {
                     as="h2"
                     text={card.title}
                     immediate={isPageReady}
-                    delayMs={150 + index * 110}
+                    delayMs={420 + index * 110}
                     staggerMs={60}
                     className="font-[Montserrat] text-[18px] font-black leading-[1.2] sm:text-[20px]"
                   />
